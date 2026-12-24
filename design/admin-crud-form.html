@@ -1,0 +1,386 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Tambah/Ubah Data (Admin CRUD) — Portal Sekolah Tinggi Hukum</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="cdb17906925ddcc2===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F2342',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#D7E3FF',
+        'on-primary-container': '#061B3A',
+        'primary-hover': '#1E3050',
+        'secondary': '#C59B27',
+        'on-secondary': '#0F2342',
+        'secondary-container': '#FFEFD2',
+        'on-secondary-container': '#3E2E00',
+        'surface': '#F8FAFC',
+        'on-surface': '#1E293B',
+        'on-surface-variant': '#64748B',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'surface-container-high': '#CBD5E1',
+        'outline': '#CBD5E1',
+        'outline-variant': '#E2E8F0',
+        'success': '#059669',
+        'on-success': '#032119',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'warning': '#D97706',
+        'on-warning': '#451A03',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '16px',
+        'page-margin-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Merriweather"', 'sans-serif'],
+        'headline': ['"Merriweather"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Persistent Left Sidebar (Desktop) -->
+    <aside class="hidden lg:flex lg:w-64 lg:shrink-0 min-h-screen bg-primary text-on-primary flex-col justify-between border-r border-primary-hover">
+      <div class="flex flex-col">
+        <div class="h-16 px-gutter-lg flex items-center gap-gutter-sm border-b border-primary-hover">
+          <div class="w-9 h-9 rounded bg-secondary text-on-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">balance</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-primary leading-tight" data-design-text-token="title-md">Sekolah Tinggi Hukum</span>
+            <span class="font-label text-label-sm text-primary-container" data-design-text-token="label-sm">Panel Admin</span>
+          </div>
+        </div>
+
+        <nav aria-label="Menu Admin" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="/admin" class="px-3 py-2.5 rounded text-on-primary hover:bg-primary-hover flex items-center gap-gutter-sm font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="/admin/berita" class="px-3 py-2.5 rounded bg-primary-hover text-secondary flex items-center gap-gutter-sm font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">newspaper</span>
+            <span data-design-text-token="label-lg">Berita</span>
+          </a>
+          <a href="/admin/pengumuman" class="px-3 py-2.5 rounded text-on-primary hover:bg-primary-hover flex items-center gap-gutter-sm font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
+            <span data-design-text-token="label-lg">Pengumuman</span>
+          </a>
+          <a href="/admin/program-studi" class="px-3 py-2.5 rounded text-on-primary hover:bg-primary-hover flex items-center gap-gutter-sm font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg">Program Studi</span>
+          </a>
+          <a href="/admin/fasilitas" class="px-3 py-2.5 rounded text-on-primary hover:bg-primary-hover flex items-center gap-gutter-sm font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apartment</span>
+            <span data-design-text-token="label-lg">Fasilitas</span>
+          </a>
+          <a href="/admin/layanan-bantuan-hukum" class="px-3 py-2.5 rounded text-on-primary hover:bg-primary-hover flex items-center gap-gutter-sm font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">gavel</span>
+            <span data-design-text-token="label-lg">Bantuan Hukum</span>
+          </a>
+          <a href="/admin/artikel-hukum" class="px-3 py-2.5 rounded text-on-primary hover:bg-primary-hover flex items-center gap-gutter-sm font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">Artikel Hukum</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-primary-hover">
+        <a href="/admin/login" class="px-3 py-2.5 rounded text-primary-container hover:bg-primary-hover hover:text-on-primary flex items-center gap-gutter-sm font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+          <span data-design-text-token="label-lg">Keluar</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar -->
+      <header class="h-16 bg-surface-container-lowest border-b border-outline-variant px-page-margin md:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="admin-mobile-toggle" type="button" aria-label="Buka menu admin" aria-expanded="false" aria-controls="admin-mobile-drawer" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded border border-outline-variant text-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Form Berita</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <a href="/" class="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:underline">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+            <span class="hidden sm:inline" data-design-text-token="label-md">Lihat Situs Publik</span>
+          </a>
+          <div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label text-label-md" data-design-text-token="label-md">HK</div>
+        </div>
+      </header>
+
+      <nav id="admin-mobile-drawer" aria-label="Navigasi admin seluler" hidden class="lg:hidden bg-primary text-on-primary px-page-margin py-gutter-md flex flex-col gap-gutter-xs">
+        <a href="/admin" class="py-2 px-3 rounded text-on-primary font-label text-label-lg" data-design-text-token="label-lg">Dashboard</a>
+        <a href="/admin/berita" class="py-2 px-3 rounded bg-primary-hover text-secondary font-label text-label-lg" data-design-text-token="label-lg">Berita</a>
+        <a href="/admin/login" class="py-2 px-3 rounded text-primary-container font-label text-label-lg" data-design-text-token="label-lg">Keluar</a>
+      </nav>
+
+      <!-- Form Workspace -->
+      <main class="flex-1 p-page-margin md:p-gutter-xl flex flex-col gap-gutter-lg max-w-4xl">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant">
+              <a href="/admin/berita" class="hover:text-primary" data-design-text-token="label-md">Kelola Berita</a>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+              <span class="text-on-surface" data-design-text-token="label-md">Tambah / Ubah Data</span>
+            </nav>
+            <h1 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Tambah / Ubah Berita</h1>
+            <div class="w-16 h-1 bg-secondary rounded-full"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <span id="form-update-indicator" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">update</span>
+              <span>Diperbarui: 24 Des 2026, 14:25 WIB</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Flash Success Banner (shown after confirming save) -->
+        <div id="save-success-banner" role="status" hidden class="bg-success-container border border-success rounded-lg p-gutter-md flex items-center gap-gutter-sm text-on-success-container">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">check_circle</span>
+          <span id="save-success-text" class="font-label text-label-md" data-design-text-token="label-md">Perubahan berhasil disimpan.</span>
+        </div>
+
+        <form id="crud-edit-form" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <!-- Judul -->
+            <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+              <label for="field-title" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Judul Berita *</label>
+              <input id="field-title" type="text" value="Seminar Nasional Implementasi KUHP Baru" placeholder="Masukkan judul berita..." class="w-full px-3.5 py-2.5 rounded border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+
+            <!-- Slug Preview -->
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="field-slug" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Pratinjau Slug URL</label>
+              <input id="field-slug" type="text" value="seminar-nasional-implementasi-kuhp-baru" readonly class="w-full px-3.5 py-2.5 rounded border border-outline-variant bg-surface-container-low text-on-surface-variant font-body text-body-sm">
+            </div>
+
+            <!-- Status Select + Live Badge -->
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <label for="field-status" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Status Publikasi</label>
+                <span id="status-live-badge" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Published</span>
+              </div>
+              <select id="field-status" class="w-full px-3.5 py-2.5 rounded border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value="published" selected>Published</option>
+                <option value="draft">Draft</option>
+              </select>
+            </div>
+
+            <!-- Inline Validation Error Example -->
+            <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+              <label for="field-excerpt" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Ringkasan (Excerpt) *</label>
+              <input id="field-excerpt" type="text" placeholder="Tulis ringkasan singkat 1–2 kalimat..." class="w-full px-3.5 py-2.5 rounded border border-error bg-surface-container-lowest text-on-surface font-body text-body-md focus:border-error focus:ring-1 focus:ring-error">
+              <span class="font-body text-body-sm text-error" data-design-text-token="body-sm">Ringkasan berita wajib diisi minimal 20 karakter.</span>
+            </div>
+
+            <!-- Rich Textarea Content -->
+            <div class="md:col-span-2 flex flex-col gap-gutter-xs">
+              <label for="field-content" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Isi Berita Lengkap *</label>
+              <textarea id="field-content" rows="7" placeholder="Tulis isi lengkap berita di sini..." class="w-full px-3.5 py-2.5 rounded border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">Jakarta — Sekolah Tinggi Hukum Nusantara menyelenggarakan Seminar Nasional bertajuk &#34;Kesiapan Aparat Penegak Hukum dan Akademisi dalam Implementasi KUHP Nasional&#34; di Auditorium Utama kampus.</textarea>
+            </div>
+          </div>
+
+          <!-- Form Actions -->
+          <div class="pt-gutter-md border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+            <span id="unsaved-indicator" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Pengubah terakhir: Hendra Kusuma</span>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <a href="/admin/berita" data-component-id="button-back-outlined" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded border border-outline bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-lg">
+                <span data-design-text-token="label-lg">Batal</span>
+              </a>
+              <button id="open-save-modal-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-lg py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer">
+                <span data-design-text-token="label-lg">Simpan</span>
+              </button>
+            </div>
+          </div>
+
+        </form>
+
+        <!-- Save Confirmation Modal -->
+        <div id="save-modal" role="dialog" aria-modal="true" aria-labelledby="save-modal-title" hidden class="fixed inset-0 z-50 bg-primary/60 flex items-center justify-center p-page-margin">
+          <div class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg shadow-lg flex flex-col gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm">
+              <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">save</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 id="save-modal-title" class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Konfirmasi Simpan Data</h2>
+                <p id="save-modal-desc" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+                  Data akan disimpan dengan status Published dan langsung tampil di portal publik. Lanjutkan menyimpan?
+                </p>
+              </div>
+            </div>
+            <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+              <button id="cancel-save-btn" type="button" class="px-gutter-md py-2 rounded border border-outline bg-surface-container-lowest text-on-surface font-label text-label-lg cursor-pointer">
+                <span data-design-text-token="label-lg">Periksa Lagi</span>
+              </button>
+              <button id="confirm-save-btn" type="button" class="px-gutter-md py-2 rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer">
+                <span data-design-text-token="label-lg">Ya, Simpan</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('admin-mobile-toggle');
+      const drawer = document.getElementById('admin-mobile-drawer');
+      if (btn && drawer) {
+        btn.addEventListener('click', function () {
+          const isHidden = drawer.hasAttribute('hidden');
+          if (isHidden) { drawer.removeAttribute('hidden'); btn.setAttribute('aria-expanded', 'true'); }
+          else { drawer.setAttribute('hidden', ''); btn.setAttribute('aria-expanded', 'false'); }
+        });
+      }
+
+      const statusSelect = document.getElementById('field-status');
+      const statusBadge = document.getElementById('status-live-badge');
+      const saveModalDesc = document.getElementById('save-modal-desc');
+      if (statusSelect && statusBadge) {
+        statusSelect.addEventListener('change', function () {
+          const isDraft = statusSelect.value === 'draft';
+          statusBadge.textContent = isDraft ? 'Draft' : 'Published';
+          statusBadge.className = isDraft
+            ? 'inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm'
+            : 'inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+          if (saveModalDesc) {
+            saveModalDesc.textContent = isDraft
+              ? 'Data akan disimpan sebagai Draft dan belum ditampilkan di portal publik. Lanjutkan menyimpan?'
+              : 'Data akan disimpan dengan status Published dan langsung tampil di portal publik. Lanjutkan menyimpan?';
+          }
+        });
+      }
+
+      const unsavedEl = document.getElementById('unsaved-indicator');
+      const formEl = document.getElementById('crud-edit-form');
+      if (formEl && unsavedEl) {
+        formEl.addEventListener('input', function () {
+          unsavedEl.textContent = 'Ada perubahan belum disimpan';
+          unsavedEl.className = 'font-label text-label-sm text-warning';
+        });
+      }
+
+      const saveModal = document.getElementById('save-modal');
+      const openSaveBtn = document.getElementById('open-save-modal-btn');
+      const cancelSaveBtn = document.getElementById('cancel-save-btn');
+      const confirmSaveBtn = document.getElementById('confirm-save-btn');
+      const saveBanner = document.getElementById('save-success-banner');
+      const saveBannerText = document.getElementById('save-success-text');
+      const updateIndicator = document.getElementById('form-update-indicator');
+
+      if (openSaveBtn && saveModal) {
+        openSaveBtn.addEventListener('click', function () { saveModal.removeAttribute('hidden'); });
+      }
+      if (cancelSaveBtn && saveModal) {
+        cancelSaveBtn.addEventListener('click', function () { saveModal.setAttribute('hidden', ''); });
+      }
+      if (confirmSaveBtn && saveModal) {
+        confirmSaveBtn.addEventListener('click', function () {
+          saveModal.setAttribute('hidden', '');
+          const isDraft = statusSelect && statusSelect.value === 'draft';
+          if (saveBanner) saveBanner.removeAttribute('hidden');
+          if (saveBannerText) {
+            saveBannerText.textContent = isDraft
+              ? 'Perubahan berhasil disimpan sebagai Draft.'
+              : 'Perubahan berhasil disimpan dan dipublikasikan ke portal publik.';
+          }
+          if (unsavedEl) {
+            unsavedEl.textContent = 'Semua perubahan tersimpan';
+            unsavedEl.className = 'font-body text-body-sm text-on-surface-variant';
+          }
+          if (updateIndicator) {
+            updateIndicator.querySelector('span:last-child').textContent = 'Baru saja diperbarui';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
