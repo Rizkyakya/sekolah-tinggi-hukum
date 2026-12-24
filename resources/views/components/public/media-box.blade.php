@@ -5,10 +5,25 @@
     'class' => 'w-full h-48',
 ])
 
-@if ($src)
-    <img src="{{ $src }}" alt="{{ $alt }}" {{ $attributes->merge(['class' => "object-cover $class"]) }}>
-@else
-    <div {{ $attributes->merge(['class' => "bg-gradient-to-br from-primary to-primary-hover text-secondary flex items-center justify-center $class"]) }} aria-label="{{ $alt }}">
-        <span class="material-symbols-outlined text-[48px] opacity-80" aria-hidden="true">{{ $icon }}</span>
-    </div>
-@endif
+@php
+    $fallback = asset('images/default-portal.svg');
+    $resolvedSrc = $fallback;
+
+    if (is_string($src) && trim($src) !== '') {
+        $trimmed = trim($src);
+        if (\Illuminate\Support\Str::startsWith($trimmed, ['http://', 'https://', 'data:'])) {
+            $resolvedSrc = $trimmed;
+        } else {
+            $relative = ltrim($trimmed, '/');
+            if (file_exists(public_path($relative))) {
+                $resolvedSrc = asset($relative);
+            }
+        }
+    }
+@endphp
+
+<img src="{{ $resolvedSrc }}"
+     alt="{{ $alt }}"
+     loading="lazy"
+     onerror="this.onerror=null;this.src='{{ $fallback }}';"
+     {{ $attributes->merge(['class' => "object-cover bg-primary $class"]) }}>

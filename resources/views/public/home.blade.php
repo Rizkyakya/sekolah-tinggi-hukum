@@ -5,7 +5,12 @@
 @section('content')
     <!-- 1. Hero Section -->
     <section class="relative bg-primary text-on-primary overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-br from-primary via-primary-hover to-primary opacity-95"></div>
+        <div class="absolute inset-0">
+            <img src="{{ asset('images/hero_law_campus.jpg') }}"
+                 alt="Gedung utama Sekolah Tinggi Hukum Nusantara"
+                 class="w-full h-full object-cover opacity-25">
+            <div class="absolute inset-0 bg-primary/80"></div>
+        </div>
 
         <div class="relative max-w-7xl mx-auto px-page-margin md:px-page-margin-desktop py-section lg:py-24">
             <div class="max-w-3xl flex flex-col gap-gutter-lg">
@@ -45,15 +50,9 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
                 <div class="lg:col-span-4">
                     <div class="rounded-xl overflow-hidden border border-outline-variant shadow-sm bg-surface-container-low">
-                        <div class="aspect-[4/5] bg-gradient-to-br from-primary to-primary-hover flex flex-col items-center justify-center p-gutter-lg text-center gap-gutter-md">
-                            <div class="w-24 h-24 rounded-full bg-secondary/20 border-2 border-secondary flex items-center justify-center text-secondary">
-                                <span class="material-symbols-outlined text-[48px]" aria-hidden="true">person</span>
-                            </div>
-                            <div class="flex flex-col gap-gutter-xs">
-                                <span class="font-headline text-title-lg font-bold text-on-primary">Prof. Dr. H. Ahmad Darmawan, S.H., M.H.</span>
-                                <span class="font-label text-label-md font-semibold text-secondary">Ketua Sekolah Tinggi Hukum Nusantara</span>
-                            </div>
-                        </div>
+                        <img src="{{ asset('images/dean_portrait.jpg') }}"
+                             alt="Prof. Dr. H. Ahmad Darmawan, S.H., M.H. — Ketua Sekolah Tinggi Hukum Nusantara"
+                             class="w-full aspect-[4/5] object-cover">
                     </div>
                 </div>
 
