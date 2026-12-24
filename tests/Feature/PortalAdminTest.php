@@ -14,6 +14,15 @@ class PortalAdminTest extends TestCase
 {
     use DatabaseTransactions;
 
+    public function test_health_endpoint_returns_json_ok(): void
+    {
+        $this->getJson('/health')
+            ->assertOk()
+            ->assertJson([
+                'status' => 'ok',
+            ]);
+    }
+
     public function test_public_pages_return_ok_with_seeded_data(): void
     {
         $this->seed(DatabaseSeeder::class);

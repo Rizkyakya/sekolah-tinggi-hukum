@@ -71,3 +71,4 @@ Buat docs/diagram.md berisi ERD database (Mermaid) dan alur navigasi halaman pub
 
 ## 8. Prompt deploy
 Alat: Antigravity
+Prompt: Siapkan proyek ini untuk deploy ke Vercel mengikuti panduan https://vercel.com/kb/guide/laravel-php-with-docker. Buat Dockerfile (FrankenPHP, PHP 8.4, tambah ekstensi pdo_pgsql), Caddyfile, .dockerignore, dan vercel.json. Penting: tambahkan tahap build Node di Dockerfile (npm ci lalu npm run build) supaya folder public/build berisi aset Tailwind dan Alpine. Atur SESSION_DRIVER=cookie, CACHE_STORE=array, LOG_CHANNEL=stderr, APP_DEBUG=false. Buat route /health yang mengembalikan JSON, dan jangan menulis nilai rahasia ke repositori.

@@ -6,6 +6,12 @@ use App\Http\Controllers\Admin\ResourceCrudController;
 use App\Http\Controllers\PublicController;
 use Illuminate\Support\Facades\Route;
 
+// Health check untuk Vercel / container
+Route::get('/health', fn () => response()->json([
+    'status' => 'ok',
+    'app' => config('app.name'),
+]))->name('health');
+
 // Rute Publik
 Route::get('/', [PublicController::class, 'home'])->name('home');
 
