@@ -31,9 +31,14 @@ Revisi 2: Samakan gaya panel admin dengan portal publik, tambah status draft/pub
 
 ## 4. Prompt MCP dan ekspor desain
 Alat: Antigravity
+Prompt: Tampilkan daftar proyek Stitch saya.
+Ekspor semua halaman proyek portal Sekolah Tinggi Hukum dari Stitch ke folder design/ dan sebutkan file yang dibuat.
 
 ## 5. Prompt OpenCode
 Alat: OpenCode
+Prompt: npm install -g opencode-ai
+opencode --version
+Buat proyek HTML sederhana di folder latihan-html/ berisi index.html tentang profil singkat Sekolah Tinggi Hukum, responsif, tanpa framework. Jelaskan strukturnya.
 
 ## 6. Prompt frontend
 Alat: Antigravity
@@ -46,6 +51,18 @@ Kerjakan bertahap dan berhenti di akhir tiap tahap untuk saya periksa:
 4. Uji tampilan 360 px dan 1366 px.
 
 Di tiap tahap, jelaskan file yang diubah dan alur route, controller, model, view.
+
+Lanjutkan pengerjaan proyek Laravel 13 di `C:\laragon\www\sekolah-tinggi-hukum` (repo Git yang sudah ada) untuk menyelesaikan bagian portal admin yang masih kosong (`404` pada `/admin/login`), sambil tetap mematuhi `AGENTS.md`, `docs/PRD.md`, `design/`, dan `app/Support/SamplePortalData.php`.
+
+Tugasmu:
+1. Periksa kondisi repo saat ini (`routes/web.php`, `bootstrap/app.php`, `app/Http/Controllers/`, `app/Http/Middleware/`, `resources/views/`, migrasi `users` dengan kolom `role`, dan `AdminUserSeeder`).
+2. Daftarkan rute autentikasi dan CRUD admin (minimal `/admin/login` GET & POST, logout, dashboard admin, serta CRUD untuk `legal_services` dan `articles` dengan status draft/published dan `is_active` sesuai skema MySQL yang sudah ada: `users`, `news`, `announcements`, `study_programs`, `facilities`, `legal_services`, `articles`).
+3. Buat atau lengkapi controller, middleware/cek `role` admin, dan view Blade yang konsisten dengan estetika portal yang sudah ada tanpa merusak rute publik yang sudah berjalan.
+4. Pastikan `AdminUserSeeder` idempotent (`updateOrCreate` / `firstOrCreate`) agar akun admin siap dipakai login.
+5. Jalankan verifikasi: `php artisan route:clear`, `php artisan route:list` (pastikan `/admin/login` muncul), dan cek sintaks/uji akses dasar.
+6. Rapikan commit Git hanya setelah verifikasi lolos (jangan sentuh file yang tidak relevan).
+
+Di akhir, ringkas file yang diubah/ditambah, kredensial seed admin (jika ada), dan hasil `php artisan route:list` untuk rute admin.
 
 ## 7. Prompt libraries dan diagram
 Alat: Antigravity

@@ -1,0 +1,55 @@
+DAFTAR LIBRARY & DEPENDENSI PROYEK
+Portal Sekolah Tinggi Hukum
+Sumber: composer.json dan package.json
+
+======================================================================
+1. BACKEND & RUNTIME (composer.json)
+======================================================================
+
+[Require — Runtime Produksi]
+- php (^8.3)
+  Fungsi: Bahasa pemrograman server-side utama untuk menjalankan Laravel.
+- laravel/framework (^13.17)
+  Fungsi: Framework web PHP utama (routing, Eloquent ORM, Blade template engine, autentikasi, session, validasi, migrasi database).
+- laravel/tinker (^3.0)
+  Fungsi: REPL interaktif berbasis CLI untuk menguji kode, query Eloquent, dan data aplikasi.
+
+[Require-Dev — Pengembangan & Pengujian]
+- fakerphp/faker (^1.23)
+  Fungsi: Generator data tiruan (dummy data) untuk factory dan pengujian otomatis.
+- laravel/pail (^1.2.5)
+  Fungsi: Pemantau log aplikasi Laravel secara real-time di terminal.
+- laravel/pao (^1.0.6)
+  Fungsi: Utilitas pendukung pengembangan ekosistem Laravel.
+- laravel/pint (^1.27)
+  Fungsi: Code style fixer otomatis untuk menjaga standar penulisan PHP (PSR-12 / Laravel preset).
+- mockery/mockery (^1.6)
+  Fungsi: Library mocking objek untuk pengujian unit dan fitur.
+- nunomaduro/collision (^8.6)
+  Fungsi: Penampil pesan error dan stack trace yang rapi di CLI/Artisan dan PHPUnit.
+- phpunit/phpunit (^12.5.12)
+  Fungsi: Framework pengujian otomatis (Feature & Unit tests).
+
+======================================================================
+2. FRONTEND & BUILD TOOLS (package.json)
+======================================================================
+
+[Dependencies — Runtime Frontend]
+- alpinejs (^3.17.6)
+  Fungsi: Framework JavaScript ringan untuk interaktivitas UI (drawer navigasi mobile, modal konfirmasi hapus admin, pratinjau slug, dan toggle status).
+
+[DevDependencies — Build & Styling]
+- tailwindcss (^4.0.0)
+  Fungsi: Framework CSS utility-first untuk styling responsif seluruh halaman publik dan admin.
+- @tailwindcss/vite (^4.0.0)
+  Fungsi: Plugin integrasi Tailwind CSS v4 dengan bundler Vite.
+- vite (^8.0.0)
+  Fungsi: Build tool dan dev server modern untuk kompilasi aset CSS dan JS.
+- laravel-vite-plugin (^3.1)
+  Fungsi: Plugin resmi Laravel untuk menghubungkan aset Vite dengan direktif Blade (@vite).
+- concurrently (^10.0.3)
+  Fungsi: Menjalankan beberapa perintah pengembangan (server PHP, Vite, log) secara bersamaan.
+
+[OptionalDependencies]
+- @laravel/multiplex (^0.4.1)
+  Fungsi: Utilitas opsional pendukung orkestrasi proses pengembangan Laravel.
