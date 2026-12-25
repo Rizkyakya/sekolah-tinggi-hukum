@@ -7,6 +7,6 @@
     encode zstd gzip
 
     php_server {
-        try_files {path} /index.php?{query}
+        try_files {path} /index.php
     }
 }

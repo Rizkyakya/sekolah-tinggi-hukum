@@ -29,6 +29,8 @@ COPY . .
 COPY --from=vendor /app/vendor ./vendor
 COPY --from=frontend /app/public/build ./public/build
 
+RUN mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache
+
 COPY --chown=www-data:www-data Caddyfile /etc/frankenphp/Caddyfile
 RUN chown -R www-data:www-data /app/storage /app/bootstrap/cache \
     && setcap CAP_NET_BIND_SERVICE=+eip /usr/local/bin/frankenphp \
